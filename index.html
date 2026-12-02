@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kaicheng Liang's personal study notebook on networking and distributed computing.">
+  <meta name="theme-color" content="#111c2b">
+  <title>Kaicheng Liang · Field Notes</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar shell">
+    <a class="brand" href="#top" aria-label="Kaicheng Liang Field Notes home"><span class="brand-mark" aria-hidden="true">K.</span><span>Kaicheng Liang <b>FIELD NOTES</b></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#notebook">Notebook</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="short-rule"></span> Networking &amp; distributed computing</p>
+        <h1 id="hero-title">I follow<br>the <em>signal.</em></h1>
+        <p class="lead">I’m Kaicheng Liang. This is my study notebook on how data moves across networks and how programs make sense of it.</p>
+        <a class="cta" href="#notebook">Explore my notebook</a>
+      </div>
+      <div class="signal-card" aria-label="An interactive guide to opening a website">
+        <div class="signal-head"><span>THE REQUEST PATH</span><span class="signal-icon" aria-hidden="true">◉</span></div>
+        <div class="signal-map" aria-hidden="true">
+          <span class="ring outer"></span><span class="ring middle"></span><span class="ring inner"></span>
+          <span class="route route-left"></span><span class="route route-right"></span>
+          <span class="pin pin-dns"></span><span class="pin pin-tcp"></span><span class="pin pin-https"></span>
+          <span class="terminal"><span></span><span></span><span></span></span>
+        </div>
+        <div class="signal-controls" aria-label="Select a protocol">
+          <button type="button" data-protocol="dns" aria-pressed="true">DNS</button>
+          <button type="button" data-protocol="tcp" aria-pressed="false">TCP</button>
+          <button type="button" data-protocol="https" aria-pressed="false">HTTPS</button>
+        </div>
+        <p id="protocol-note" aria-live="polite">DNS resolves a host name to an IP address the browser can connect to.</p>
+      </div>
+    </section>
+    <section class="about shell" id="about" aria-labelledby="about-title">
+      <div><p class="eyebrow"><span class="short-rule"></span> About me</p><h2 id="about-title">Learn by building.</h2></div>
+      <p>I’m studying networking and distributed computing. I like taking a familiar action, such as opening a webpage, and tracing how each layer makes it possible. I use small Python experiments to connect what I read with what I can observe.</p>
+    </section>
+    <section class="notebook shell" id="notebook" aria-labelledby="notes-title">
+      <p class="eyebrow"><span class="short-rule"></span> Notebook</p>
+      <h2 id="notes-title">What I’m exploring</h2>
+      <div class="entries">
+        <details>
+          <summary><span>From a domain to a response</span><i aria-hidden="true"></i></summary>
+          <p>DNS looks up an address. For HTTP/1.1 or HTTP/2 over HTTPS, the browser connects over TCP and negotiates TLS before exchanging HTTP messages. HTTP/3 uses QUIC over UDP.</p>
+        </details>
+        <details>
+          <summary><span>What a transport guarantees</span><i aria-hidden="true"></i></summary>
+          <p>TCP delivers an ordered byte stream while a connection remains healthy. UDP delivers individual datagrams and gives an application the option to decide when missing data is too old to recover.</p>
+        </details>
+        <details>
+          <summary><span>Counting across partitions</span><i aria-hidden="true"></i></summary>
+          <p>A mapper emits word-and-count pairs. Shuffle brings matching keys together, and a reducer adds the counts. Combining partial sums near their input partitions can reduce the amount of data shuffled.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Kaicheng Liang <b>FIELD NOTES</b></span><a href="#top">Back to top</a></footer>
+</body>
+</html>
